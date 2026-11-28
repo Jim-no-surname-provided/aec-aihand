@@ -10,6 +10,15 @@ This repository can be added as an **extension** in MakeCode.
 * click on **Extensions** under the gearwheel menu
 * search for **https://github.com/jim-no-surname-provided/aec-aihand** and import
 
+## Try the blocks
+
+- Open **AI Hand** to find **Open**, **Close**, and **Face**.
+- Inside **AI Hand**, open **Advanced** to set how far a finger opens. Use 0 for closed and 100 for open.
+- In **AI Hand**, find **Is color** under **Color Detection** and put it inside an `if` block.
+
+The hand blocks are placeholders, and **Is color** always returns false for now.
+The StartbitV2 controller initializes automatically when the program starts.
+
 ## Edit this project
 
 To edit this repository in MakeCode.

@@ -4,10 +4,19 @@
     "dependencies": {
         "core": "*",
         "radio": "*",
-        "microphone": "*"
+        "microphone": "*",
+        "StartbitV2": "github:Hiwonder/StartbitV2#v0.1.6",
+        "wondercam": "github:hiwonder/wondercam#master"
+    },
+    "toolboxFilter": {
+        "namespaces": {
+            "StartbitV2": "hidden",
+            "StartbitRGBLight": "hidden",
+            "RGBSonar": "hidden"
+        },
+        "blocks": {}
     },
     "files": [
-        "main.blocks",
         "main.ts",
         "README.md"
     ],
@@ -21,5 +30,5 @@
     "supportedTargets": [
         "microbit"
     ],
-    "preferredEditor": "blocksprj"
+    "preferredEditor": "tsprj"
 }
