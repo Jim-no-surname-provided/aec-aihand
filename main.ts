@@ -1,29 +1,43 @@
 //% block="AI Hand" color="#267A72" weight=0
-//% groups=['others', 'Color Detection', 'Number Detection']
+//% groups=['others', 'Color Detection', 'Number Detection', 'Waste Card Detection']
 namespace aiHand {
     // Targets for setting one finger's position
     export enum Finger {
+        //% block="Thumb"
         Thumb,
+        //% block="Index"
         Index,
+        //% block="Middle"
         Middle,
+        //% block="Ring"
         Ring,
+        //% block="Little"
         Little,
     }
 
     // Targets for opening and closing the hand
     export enum FingerHand {
+        //% block="Thumb" useLoc=aiHand.Finger.Thumb
         Thumb,
+        //% block="Index" useLoc=aiHand.Finger.Index
         Index,
+        //% block="Middle" useLoc=aiHand.Finger.Middle
         Middle,
+        //% block="Ring" useLoc=aiHand.Finger.Ring
         Ring,
+        //% block="Little" useLoc=aiHand.Finger.Little
         Little,
+        //% block="Hand"
         Hand,
     }
 
     // Directions the hand can face
     export enum Direction {
+        //% block="Left"
         Left,
+        //% block="Middle"
         Middle,
+        //% block="Right"
         Right,
     }
 
@@ -36,11 +50,11 @@ namespace aiHand {
     //% weight=90
     export function open(fingerHand: FingerHand): void {
         if (fingerHand === FingerHand.Hand) {
-            setFinger(Finger.Thumb, 100)
-            setFinger(Finger.Index, 100)
-            setFinger(Finger.Middle, 100)
-            setFinger(Finger.Ring, 100)
-            setFinger(Finger.Little, 100)
+            setFinger(Finger.Thumb, 100, false)
+            setFinger(Finger.Index, 100, false)
+            setFinger(Finger.Middle, 100, false)
+            setFinger(Finger.Ring, 100, false)
+            setFinger(Finger.Little, 100, true)
         }
         else {
             setFinger(fingerHand as number as Finger, 100)
@@ -53,11 +67,11 @@ namespace aiHand {
     //% weight=80
     export function close(fingerHand: FingerHand): void {
         if (fingerHand === FingerHand.Hand) {
-            setFinger(Finger.Thumb, 0)
-            setFinger(Finger.Index, 0)
-            setFinger(Finger.Middle, 0)
-            setFinger(Finger.Ring, 0)
-            setFinger(Finger.Little, 0)
+            setFinger(Finger.Thumb, 0, false)
+            setFinger(Finger.Index, 0, false)
+            setFinger(Finger.Middle, 0, false)
+            setFinger(Finger.Ring, 0, false)
+            setFinger(Finger.Little, 0, true)
         }
         else {
             setFinger(fingerHand as number as Finger, 0)
@@ -84,12 +98,12 @@ namespace aiHand {
     }
 
     //% blockId=aec_aihand_set_finger
-    //% block="Set finger $finger to $percentage \\%"
+    //% block="Set finger $finger to $percentage \\% open"
     //% subcategory="Advanced"
     //% percentage.min=0
     //% percentage.max=100
     //% percentage.defl=50
-    export function setFinger(finger: Finger, percentage: number): void {
+    export function setFinger(finger: Finger, percentage: number, untilDone: boolean = true): void {
         // Constraint
         percentage = Math.min(100, Math.max(0, percentage))
 
@@ -102,31 +116,13 @@ namespace aiHand {
             50 + travel
 
         // Send the target to the selected servo port
-        StartbitV2.setPwmServo(range, finger + 1, angle)
-    }
+        const duration = 500
+        StartbitV2.setPwmServo(range, finger + 1, angle, duration)
 
-    // Colors available in the detection block
-    export enum Color {
-        Red,
-        Green,
-        Blue,
-        White,
-        Black
-    }
-
-    //% blockId=aec_aihand_is_color
-    //% block="Is color probably $color"
-    //% group="Color Detection"
-    export function isColorProbably(color: Color): boolean {
-        return wondercam.isDetectedColorId(color);
-    }
-
-    //% blockId=aec_aihand_is_number
-    //% block="Is number probably $number"
-    //% group="Number Detection"
-    //% subcategory="Advanced"
-    export function isNumberProbably(number: number): boolean {
-        return wondercam.NumberWithMaxConfidence() == number;
+        // Wait until it finishes, with a bit extra to account for issues like resistance
+        if (untilDone) {
+            basic.pause(duration + 300)
+        }
     }
 }
 

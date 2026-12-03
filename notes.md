@@ -1,0 +1,2 @@
+- what colors we have
+- how to train it in general

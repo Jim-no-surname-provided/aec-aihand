@@ -12,13 +12,17 @@
         "namespaces": {
             "StartbitV2": "hidden",
             "StartbitRGBLight": "hidden",
-            "RGBSonar": "hidden"
+            "RGBSonar": "hidden",
+            "wondercam": "hidden"
         },
         "blocks": {}
     },
     "files": [
         "main.ts",
-        "README.md"
+        "camera.ts",
+        "README.md",
+        "_locales/de/AEC-AiHand-strings.json",
+        "_locales/de/AEC-AiHand-jsdoc-strings.json"
     ],
     "testFiles": [
         "test.ts"
