@@ -96,13 +96,13 @@ namespace aiHand {
         // Read left and right from the side facing the WonderCam
         switch (direction) {
             case Direction.Left:
-                StartbitV2.setPwmServo(range, 6, 180)
+                StartbitV2.setPwmServo(range, 1, 180)
                 break;
             case Direction.Middle:
-                StartbitV2.setPwmServo(range, 6, 90)
+                StartbitV2.setPwmServo(range, 1, 90)
                 break;
             case Direction.Right:
-                StartbitV2.setPwmServo(range, 6, 0)
+                StartbitV2.setPwmServo(range, 1, 0)
                 break;
 
         }
