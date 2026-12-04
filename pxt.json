@@ -1,6 +1,6 @@
 {
     "name": "AEC-AiHand",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "description": "",
     "dependencies": {
         "core": "*",
@@ -8,15 +8,6 @@
         "microphone": "*",
         "StartbitV2": "github:Hiwonder/StartbitV2#v0.1.6",
         "wondercam": "github:hiwonder/wondercam#master"
-    },
-    "toolboxFilter": {
-        "namespaces": {
-            "StartbitV2": "hidden",
-            "StartbitRGBLight": "hidden",
-            "RGBSonar": "hidden",
-            "wondercam": "hidden"
-        },
-        "blocks": {}
     },
     "files": [
         "main.ts",
@@ -35,5 +26,14 @@
     "supportedTargets": [
         "microbit"
     ],
-    "preferredEditor": "tsprj"
+    "preferredEditor": "tsprj",
+    "toolboxFilter": {
+        "namespaces": {
+            "StartbitV2": "hidden",
+            "StartbitRGBLight": "hidden",
+            "RGBSonar": "hidden",
+            "wondercam": "hidden"
+        },
+        "blocks": {}
+    }
 }
