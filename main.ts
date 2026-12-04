@@ -4,7 +4,7 @@ namespace aiHand {
     // Targets for setting one finger's position
     export enum Finger {
         //% block="Thumb"
-        Thumb,
+        Thumb = 2,
         //% block="Index"
         Index,
         //% block="Middle"
@@ -17,6 +17,8 @@ namespace aiHand {
 
     // Targets for opening and closing the hand
     export enum FingerHand {
+        //% block="Hand"
+        Hand = 1,
         //% block="Thumb" useLoc=aiHand.Finger.Thumb
         Thumb,
         //% block="Index" useLoc=aiHand.Finger.Index
@@ -27,8 +29,6 @@ namespace aiHand {
         Ring,
         //% block="Little" useLoc=aiHand.Finger.Little
         Little,
-        //% block="Hand"
-        Hand,
     }
 
     // Directions the hand can face
@@ -78,6 +78,17 @@ namespace aiHand {
         }
     }
 
+    //% blockId=aec_aihand_grab
+    //% block="Grab"
+    //% weight=75
+    export function grab(): void {
+            setFinger(Finger.Thumb, 20, false)
+            setFinger(Finger.Index, 20, false)
+            setFinger(Finger.Middle, 20, false)
+            setFinger(Finger.Ring, 20, false)
+            setFinger(Finger.Little, 20, true)
+    }
+
     //% blockId=aec_aihand_face
     //% block="Face $direction"
     //% weight=70
@@ -97,6 +108,11 @@ namespace aiHand {
         }
     }
 
+    // Little helper for a larp
+    function angleFromPercentage(percentage: number, closedAngle: number, openAngle: number): number {
+        return closedAngle + (openAngle - closedAngle) * percentage / 100
+    }
+
     //% blockId=aec_aihand_set_finger
     //% block="Set finger $finger to $percentage \\% open"
     //% subcategory="Advanced"
@@ -107,17 +123,14 @@ namespace aiHand {
         // Constraint
         percentage = Math.min(100, Math.max(0, percentage))
 
-        // Limit opening to the 80-degree travel between 50 and 130 degrees
-        const travel = percentage * 80 / 100
-
-        // The thumb turns in the opposite direction to the other fingers
+        // The thumb turns in the opposite direction to the other fingers.
         const angle = finger === Finger.Thumb ?
-            130 - travel :
-            50 + travel
+            angleFromPercentage(percentage, 130, 50) :
+            angleFromPercentage(percentage, 50, 130)
 
         // Send the target to the selected servo port
         const duration = 500
-        StartbitV2.setPwmServo(range, finger + 1, angle, duration)
+        StartbitV2.setPwmServo(range, finger, angle, duration)
 
         // Wait until it finishes, with a bit extra to account for issues like resistance
         if (untilDone) {

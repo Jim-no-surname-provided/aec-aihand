@@ -57,6 +57,7 @@ function runTests(): void {
     testFinger(5, aiHand.Finger.Ring)
     testFinger(6, aiHand.Finger.Little)
     testRotation(7)
+    aiHand.close(aiHand.FingerHand.Hand)
     basic.showIcon(IconNames.Fabulous)
 
     testsRunning = false

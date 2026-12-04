@@ -16,22 +16,12 @@ namespace aiHand {
         wondercam.UpdateResult()
     }
 
-    // Match the slots taught on WonderCam before sorting
-    export enum Color {
-        //% block="Red(1)"
-        Red = 1,
-        //% block="Green(2)"
-        Green = 2,
-        //% block="Blue(3)"
-        Blue = 3,
-    }
-
     //% blockId=aec_aihand_is_color
-    //% block="Is the color probably $color"
+    //% block="Is the color probably $colorId"
     //% group="Color Detection"
-    export function isColorProbably(color: Color): boolean {
+    export function isColorProbably(colorId: number): boolean {
         readCameraResult(wondercam.Functions.ColorDetect)
-        return wondercam.isDetectedColorId(color)
+        return wondercam.isDetectedColorId(colorId)
     }
 
     //% blockId=aec_aihand_is_number
@@ -52,27 +42,28 @@ namespace aiHand {
         return wondercam.NumberWithMaxConfidence()
     }
 
-    //% blockId=aec_aihand_is_waste_card
-    //% block="Is the waste card probably $cardId"
-    //% group="Waste Card Detection"
-    //% subcategory="Advanced"
-    //% cardId.min=2
-    //% cardId.max=13
-    //% cardId.defl=2
-    export function isWasteCardProbably(cardId: number): boolean {
-        const detected = detectedWasteCard()
-        return detected !== 0 && detected === cardId
-    }
+    // //% blockId=aec_aihand_is_waste_card
+    // //% block="Is the waste card probably $cardId"
+    // //% group="Waste Card Detection"
+    // //% subcategory="Advanced"
+    // //% cardId.min=2
+    // //% cardId.max=13
+    // //% cardId.defl=2
+    // export function isWasteCardProbably(cardId: number): boolean {
+    //     const detected = detectedWasteCard()
+    //     return detected !== 0 && detected === cardId
+    // }
 
-    //% blockId=aec_aihand_detected_waste_card
-    //% block="Detected waste card ID"
-    //% group="Waste Card Detection"
-    //% subcategory="Advanced"
-    export function detectedWasteCard(): number {
-        readCameraResult(wondercam.Functions.Classification)
+    // //% blockId=aec_aihand_detected_waste_card
+    // //% block="Detected waste card ID"
+    // //% group="Waste Card Detection"
+    // //% subcategory="Advanced"
+    // export function detectedWasteCard(): number {
+    //     readCameraResult(wondercam.Functions.Classification)
 
-        // Accept card IDs above the confidence threshold from Hiwonder's lesson
-        const cardId = wondercam.MaxConfidenceID()
-        return cardId >= 2 && cardId <= 13 && wondercam.MaxConfidence() > 0.4 ? cardId : 0
-    }
+    //     // Accept card IDs above the confidence threshold from Hiwonder's lesson
+    //     const cardId = wondercam.MaxConfidenceID()
+    //     return cardId >= 2 && cardId <= 13 && wondercam.MaxConfidence() > 0.4 ? cardId : 0
+    // }
+    
 }

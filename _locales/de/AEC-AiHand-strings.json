@@ -1,7 +1,4 @@
 {
-    "aiHand.Color.Red|block": "Rot(1)",
-    "aiHand.Color.Green|block": "Grün(2)",
-    "aiHand.Color.Blue|block": "Blau(3)",
     "aiHand.Direction.Left|block": "links",
     "aiHand.Direction.Middle|block": "vorne",
     "aiHand.Direction.Right|block": "rechts",
@@ -13,12 +10,13 @@
     "aiHand.FingerHand.Hand|block": "Hand",
     
     "aiHand.close|block": "$fingerHand schließen",
+    "aiHand.grab|block": "greifen",
     "aiHand.detectedColor|block": "Erkannte Farb-ID",
     "aiHand.detectedNumber|block": "Erkannte Zahl",
     "aiHand.detectedWasteCard|block": "Erkannte Abfallkarten-ID",
     "aiHand.face|block": "Hand nach $direction drehen",
-    "aiHand.isColorProbably|block": "Ist wahrscheinlich die Farbe $color",
-    "aiHand.isNumberProbably|block": "Ist wahrscheinlich die Zahl $number",
+    "aiHand.isColorProbably|block": "das Objekt wahrscheinlich die Farbe $colorId hat",
+    "aiHand.isNumberProbably|block": "die Zahl wahrscheinlich $number ist",
     "aiHand.isWasteCardProbably|block": "Ist das wahrscheinlich die Abfallkarte $cardId",
     "aiHand.open|block": "$fingerHand öffnen",
     "aiHand.prepareToTeachColors|block": "Kamera fürs Farbenlernen vorbereiten",
